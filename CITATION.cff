@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Se voce usar este software em pesquisa ou automacao juridica, cite-o com os metadados abaixo."
+type: software
+title: "open-prazos-cpc-br"
+version: "1.0.0"
+date-released: "2026-12-12"
+license: MIT
+authors:
+  - given-names: Enzo
+    family-names: Bakker de Presbiteris
+    email: "enzopresbiteris@adv.oabsp.org.br"
+    website: "https://enzo-presbiteris.web.app"
+repository-code: "https://github.com/enzopresbiteris-rgb/open-prazos-cpc-br"
+abstract: "Biblioteca deterministica em Node.js e Python para calculo de prazos processuais brasileiros (CPC, CLT, FONAJE e renuncia art. 112 CPC), atualizacao monetaria e juros pre/pos-Lei 14.905/2024 e distrato imobiliario pela Lei 13.786/2018."
+keywords:
+  - CPC
+  - CLT
+  - FONAJE
+  - Lei 14.905/2024
+  - Lei 13.786/2018
+  - LegalOps
+  - direito brasileiro

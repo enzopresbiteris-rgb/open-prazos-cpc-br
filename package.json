@@ -1,0 +1,65 @@
+{
+  "name": "open-prazos-cpc-br",
+  "version": "1.0.0",
+  "description": "Motores deterministicos de prazos processuais (CPC/CLT/FONAJE/renuncia art. 112), atualizacao Lei 14.905/2024 e distrato imobiliario Lei 13.786/2018.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "Enzo Bakker de Presbiteris",
+    "email": "enzopresbiteris@adv.oabsp.org.br",
+    "url": "https://enzo-presbiteris.web.app"
+  },
+  "homepage": "https://github.com/enzopresbiteris-rgb/open-prazos-cpc-br#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/enzopresbiteris-rgb/open-prazos-cpc-br.git"
+  },
+  "bugs": {
+    "url": "https://github.com/enzopresbiteris-rgb/open-prazos-cpc-br/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "open-prazos-cpc-br": "./bin/cli.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./prazos": "./src/prazos.mjs",
+    "./atualizacao": "./src/atualizacao.mjs",
+    "./distrato": "./src/distrato.mjs"
+  },
+  "files": [
+    "bin/cli.mjs",
+    "src/index.mjs",
+    "src/prazos.mjs",
+    "src/atualizacao.mjs",
+    "src/distrato.mjs",
+    "src/rational.mjs",
+    "docs/BENCHMARKS.md",
+    "CHANGELOG.md",
+    "CITATION.cff",
+    "CODE_OF_CONDUCT.md",
+    "CONTRIBUTING.md",
+    "README.en.md",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "test:coverage": "node --test --experimental-test-coverage",
+    "bench": "node scripts/bench.mjs",
+    "hygiene": "node scripts/hygiene.mjs"
+  },
+  "keywords": [
+    "cpc",
+    "clt",
+    "fonaje",
+    "prazos-processuais",
+    "lei-14905",
+    "taxa-legal",
+    "lei-13786",
+    "distrato-imobiliario",
+    "legaltech",
+    "brasil"
+  ]
+}
