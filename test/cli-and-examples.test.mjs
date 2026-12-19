@@ -95,6 +95,22 @@ test('CLI retorna codigo 2 para flags invalidas ou ausencia de --input', () => {
   assert.equal(runCli(['prazo', '--inicio', 'invalido', '--dias', '5']).status, 2);
 });
 
+test('CLI rejeita arquivo JSON com UTF-8 invalido ou acima de 4 MiB', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'prazos-cli-sec-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+
+  const badUtf8 = join(dir, 'invalido.json');
+  writeFileSync(badUtf8, Buffer.from([0xff, 0xfe]));
+  const r1 = runCli(['atualizacao', '--input', badUtf8]);
+  assert.equal(r1.status, 2);
+
+  const bigFile = join(dir, 'grande.json');
+  writeFileSync(bigFile, Buffer.alloc(4 * 1024 * 1024 + 64, 0x20));
+  const r2 = runCli(['distrato', '--input', bigFile]);
+  assert.equal(r2.status, 2);
+  assert.match(r2.stderr, /4 MiB/);
+});
+
 test('Exemplos Node executam com sucesso e retornam JSON consistente', () => {
   for (const [name, check] of [
     ['prazos-e-renuncia.mjs', (d) => assert.equal(d.prazoCpc.vencimento, '2027-02-10')],

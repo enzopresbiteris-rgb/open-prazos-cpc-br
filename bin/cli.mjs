@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFileSync } from 'node:fs';
+import { closeSync, fstatSync, openSync, readSync } from 'node:fs';
 import {
   calcularAtualizacaoLei14905,
   calcularDistratoLei13786,
@@ -117,8 +117,42 @@ function parseFlags(command, args) {
   return { flags, multi };
 }
 
+const MAX_CLI_INPUT_BYTES = 4 * 1024 * 1024;
+const UTF8_DECODER = new TextDecoder('utf-8', { fatal: true });
+
 function readJsonInput(path) {
-  const raw = readFileSync(path, 'utf8').replace(/^\uFEFF/, '');
+  let fd = null;
+  let raw;
+  try {
+    fd = openSync(path, 'r');
+    const st = fstatSync(fd);
+    if (!st.isFile()) {
+      throw new RangeError('Entrada informada nao e um arquivo regular.');
+    }
+    if (st.size > MAX_CLI_INPUT_BYTES) {
+      throw new RangeError('Arquivo de entrada excede o limite maximo de 4 MiB.');
+    }
+    const chunks = [];
+    let total = 0;
+    const chunkBuf = Buffer.allocUnsafe(65536);
+    while (true) {
+      const n = readSync(fd, chunkBuf, 0, chunkBuf.length, null);
+      if (n === 0) break;
+      total += n;
+      if (total > MAX_CLI_INPUT_BYTES) {
+        throw new RangeError('Arquivo de entrada excede o limite maximo de 4 MiB.');
+      }
+      chunks.push(Buffer.from(chunkBuf.subarray(0, n)));
+    }
+    raw = UTF8_DECODER.decode(Buffer.concat(chunks, total)).replace(/^\uFEFF/, '');
+  } catch (err) {
+    if (err instanceof RangeError) throw err;
+    throw new RangeError('Falha ao ler arquivo JSON de entrada.');
+  } finally {
+    if (fd !== null) {
+      try { closeSync(fd); } catch { /* noop */ }
+    }
+  }
   const parsed = JSON.parse(raw);
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
     throw new RangeError('Arquivo JSON de entrada deve conter um objeto na raiz.');
